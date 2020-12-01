@@ -3,6 +3,8 @@
 PyAER has been a simple interface to DAVIS Camera. It's better than pure `libcaer`, but less complicated than frameworks such as `DV` and `ROS`. What is missing from day-one is a communication module that can manage the activities between devices.
 This feature has been considered for a long time and now it's here!
 
+__Support from 0.2.0__
+
 ### What is this? and what for?
 
 It's a ROS-like communication module that implements similar features such as `roscore`, `publisher`, `subscriber`, `roslaunch`, `rostopic`.
