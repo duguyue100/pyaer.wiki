@@ -30,7 +30,7 @@ And, even then you probably still quite confused about.. well, everything.
 
 This is why I coded `pyaer.comm`, a small module which you can basically deploy it almost everywhere (Raspberry Pi, Edge TPU, Desktop, Laptop, whatever with a decent `*nix` based OS.
 
-More importantly, this module does not limit to the use of `pyaer`, you can basically use it like a mini-ROS and your life becomes brighter.
+__More importantly, this module does not limit to the use of `pyaer`, you can basically use it like a mini-ROS and your life becomes brighter.__
 
 ## System Components
 
