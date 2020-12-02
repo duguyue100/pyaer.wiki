@@ -195,4 +195,6 @@ This sort of aligns with `rosbag`. `Zarr` supports "multiple-writers-multiple-re
 
 + I haven't properly benchmarked the performance or dealt with loss packets. (Hopefully, there is not).
 
++ I haven't address the late-arrived subscriber issue. Therefore, please start subscribers before publishers.
+
 + Make some proper applications, for example, stereo setup, proper reactive robotics with DNN.
