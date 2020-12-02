@@ -38,14 +38,51 @@ __More importantly, this module does not limit to the use of `pyaer`, you can ba
 
 ### AER Hub
 
+AER Hub implements a proxy that connects every publisher and subscriber.
+The Hub broadcast all topics from all publishers.
+
 ### AER Publisher
+
+An AER Publisher publishes messages on specific topics.
+Each message is tagged with the topic name and timestamp in nanosecond resolution.
+Normally the Publisher does no pre-processing or very light-weight preprocessing that does not
+affect publishing rate.
 
 ### AER Subscriber
 
+An AER Subscriber could subscribe to one or more topics.
+It unpacks the incoming messages and does the further processing.
+
+
 ### AER `lstopic`
+
+This is a special subscriber that keeps track of all the topics in the network.
+As long as the topic is publishing, the `lstopic` should be able to catch it.
 
 ### Launch Sequences (TODO)
 
+I will define a markup language that can describe a running sequence in order.
+This is an analog to `roslaunch` where and XML markup language is used.
+
 ### Data Savers
 
+I plan to support two types of hierarchical data formats: `HDF5` and `Zarr`.
+I will record every message into a group in an ordered fashion.
+
+Let's take HDF5 as an example.
+Suppose each message is constructed as `[topic_name, timestamp, data]` and the `topic_name` is represented as `master_topic/sub_topic` (e.g., `davis-1/polarity_events`).
+We can then write the message at `hdf5_file["master_topic/timestamp/sub_topic"]`.
+Because we enforced the group order, we can replay in time order when replaying.
+
+HDF5 has a "single-writer-multiple-readers" strategy, therefore we will need to implement a single recording subscriber for writing data.
+This sort of aligns with `rosbag`. `Zarr` supports "multiple-writers-multiple-readers". Although I haven't investigated the use of this feature, we could then use multiple recorders writing into a single file.
+
 ## A Complete Example
+
+### Visualizing frame events of a DAVIS camera
+
+## What's missing?
+
++ I haven't properly benchmarked the performance or dealt with loss packets. (Hopefully, there is not).
+
++ Make some proper applications, for example, stereo setup, proper reactive robotics with DNN.
