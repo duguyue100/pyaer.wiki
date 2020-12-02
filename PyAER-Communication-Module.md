@@ -66,6 +66,113 @@ This is an analog to `roslaunch` where and XML markup language is used.
 
 The markup language is JSON with `OrderedDict` decoding.
 
+#### Program Keywords
+
+These words are identifiers of a program type, they are case-sensitive:
+
+- `Hub`
+- `Publisher`
+- `Subscriber`
+
+#### Describe an AER Hub
+
+Each launch file will start a Hub, either specified at the top of the description or running a default Hub configuration.
+
+- URL: `tcp://127.0.0.1` (DO NOT WRITE `localhost`)
+- Publisher port: 5100
+- Subscriber port: 5099
+
+```json
+"Hub": {
+    "use_default": true,
+    "url": "tcp://127.0.0.1",
+    "publisher_port: 5100,
+    "subscriber_port": 5099,
+    "aer_hub_name": "PyAER Message Hub"
+}
+```
+
+If `use_default` is set as `true`, it will use the default setting. And you don't need to specify other fields.
+Otherwise, the program will use user-specified settings.
+
+#### Describe a Subscriber
+
+```json
+"Subscriber-xxx": {
+   "use_default": true,
+   "program": "aer_subscriber",
+   "url": "tcp://127.0.0.1",
+   "port": 5099,
+   "topic": "",
+   "use_default_sub": true,
+   "custom_sub": "path/to/custom/pub/file.py",
+   "custom_class": "CustomPublisherName",
+   "custom_args": {
+        "args1": "value1",
+        "args2": 1,
+        "args3": [1, 2, 3]
+    }
+    "extra_configs": {
+    }
+}
+```
+
+- "use_default": if True, use default subscriber program "aer_subscriber", otherwise use custom subscriber program.
+- "use_default_sub": if True, use default subscriber class, otherwise, supply custom implementation of the subscriber.
+- "extra_configs": allow the user to further define its own configurations
+
+#### Describe a Publisher
+
+```json
+"Publisher-xxx": {
+   "use_default": true,
+   "program": "aer_publisher",
+   "url": "tcp://127.0.0.1",
+   "port": 5100,
+   "master_topic": "device",
+   "use_default_pub": true,
+   "custom_pub": "path/to/custom/pub/file.py",
+   "custom_class": "CustomPublisherName",
+   "custom_args": {
+        "args1": "value1",
+        "args2": 1,
+        "args3": [1, 2, 3]
+   }
+   "device": "DAVIS",
+   "noise_filter": true,
+   "bias_file": "path/to/bias/file"
+   "extra_configs": {
+    }
+}
+```
+
+- "use_default": if `true`, use default publisher program `aer_publisher`, otherwise, specify the path of the custom publisher program.
+- "use_default_pub: Use default publisher class available in the system. Otherwise, supply custom publisher class implementation
+- "custom_args": arguments to parse
+- "device": "DAVIS", "DVS", or "None".
+- "noise_filter": for DAVIS or DVS devices.
+- "bias_file": make sure to supply a valid bias file.
+- "extra_configs": allow the user to further define its own configurations
+
+#### Custom Publisher and Subscriber class
+
+As shown above, a user can write his/her own Publisher and Subscriber class. For Publisher, there are four mandatory arguments:
+
+- `device`
+- `url`
+- `port`
+- `master_topic`
+
+For Subscriber, there are three mandatory arguments:
+- `url`
+- `port`
+- `topic`
+
+Additional configurations are passed using a dictionary. This dictionary is created by loading a JSON file.
+The launch file will create a temporary file that packs the configs into a JSON file and then read by the publisher or subscriber.
+The same rule goes with `extra_configs`. This should give the user full control.
+
+We denote these two arguments as `cfg` and `extra_cfg`.
 
 ### Data Savers
 
