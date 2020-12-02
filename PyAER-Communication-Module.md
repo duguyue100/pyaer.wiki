@@ -64,6 +64,9 @@ As long as the topic is publishing, the `lstopic` should be able to catch it.
 I will define a markup language that can describe a running sequence in order.
 This is an analog to `roslaunch` where and XML markup language is used.
 
+The markup language is JSON with `OrderedDict` decoding.
+
+
 ### Data Savers
 
 I plan to support two types of hierarchical data formats: `HDF5` and `Zarr`.
