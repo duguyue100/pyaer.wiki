@@ -192,7 +192,6 @@ The data saver may be described by
 
 ```json
 "Saver-xxx": {
-    "use_default": true,
     "url": "tcp://127.0.0.1",
     "port": 5099,
     "topic": "",
