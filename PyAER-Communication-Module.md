@@ -187,6 +187,23 @@ Because we enforced the group order, we can replay in time order when replaying.
 HDF5 has a "single-writer-multiple-readers" strategy, therefore we will need to implement a single recording subscriber for writing data.
 This sort of aligns with `rosbag`. `Zarr` supports "multiple-writers-multiple-readers". Although I haven't investigated the use of this feature, we could then use multiple recorders writing into a single file.
 
+The AERSaver is a special subscriber.
+The data saver may be described by
+
+```json
+"Saver-xxx": {
+    "use_default": true,
+    "url": "tcp://127.0.0.1",
+    "port": 5099,
+    "topic": "",
+    "filename": "record.ext",
+    "mode": "w-",
+    "hdf5": true,
+    "zarr": false,
+    "libver": "latest"
+}
+```
+
 ## A Complete Example
 
 ### Visualizing frame events of a DAVIS camera
