@@ -1,6 +1,6 @@
 ## A Long-awaited Feature
 
-PyAER has been a simple interface to DAVIS Camera. It's better than pure `libcaer`, but less complicated than full-featured frameworks such as `DV` and `ROS`. What is missing from day-one is a communication module that can manage the activities between devices.
+PyAER has been a simple interface to DAVIS Camera. It's better than pure `libcaer`, but less complicated than full-featured frameworks such as `DV` and `ROS`. What is missing from day-one is a communication module that can manage the activities between devices and processes.
 This feature has been considered for a long time and now it's here!
 
 __Support from 0.2.0__
