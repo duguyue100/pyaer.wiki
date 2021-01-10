@@ -56,6 +56,10 @@ To run this configuration, use AER Launcher:
 aer_launch --launch_file ./example_recorder.yml
 ```
 
+### Example 1: Event Framer
+
+This example is a bit more complicated than Example 1.
+
 ## Why?
 
 ### Why not `multiprocess`?
